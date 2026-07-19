@@ -1,0 +1,14 @@
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 120px 0 0 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}

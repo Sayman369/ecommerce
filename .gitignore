@@ -1,0 +1,69 @@
+# ==========================================
+# Dependencies (Banned from version control)
+# ==========================================
+**/node_modules/
+**/.pnp/
+**/.pnp.js
+
+# ==========================================
+# Local Development & Build Caches
+# ==========================================
+**/.vite/
+**/.vite-temp/
+**/.eslintcache
+**/.parcel-cache
+**/.tsbuildinfo
+
+# ==========================================
+# Build Production Outputs
+# ==========================================
+**/dist/
+**/build/
+**/out/
+
+# ==========================================
+# Environment Variables & Secrets (CRITICAL)
+# ==========================================
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+**/*.env.sample
+# DO NOT ignore standard template files like .env.example if you create them later
+
+# ==========================================
+# Logs & Runtime Diagnostics
+# ==========================================
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+
+# ==========================================
+# Operating System Artifacts
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==========================================
+# Project-Specific Media & Uploads
+# ==========================================
+# Prevents actual test files uploaded by users/testing from cluttering your repository
+e-commerce_api/uploads/*
+!e-commerce_api/uploads/.gitkeep
+
+# ==========================================
+# Database Specifics (PostgreSQL Local Data)
+# ==========================================
+# If you spin up a local PostgreSQL data cluster container inside this folder
+e-commerce_postgresql/data/
+**/*.sql.gz
+**/*.dump

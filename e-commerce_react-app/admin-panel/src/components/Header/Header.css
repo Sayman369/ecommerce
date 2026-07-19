@@ -1,0 +1,85 @@
+.header {
+  background-color: #220b0b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 999;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  padding: 0 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-logo-image {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+}
+
+.header-link {
+  height: 100%;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  transition: opacity 0.15s;
+}
+
+.header-link:hover {
+  opacity: 0.75;
+}
+
+.header-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.header-user-zone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ffffff;
+}
+
+.header-welcome-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.header-auth-btn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.header-auth-btn:hover {
+  background-color: #ffffff;
+  color: #220b0b;
+}
+
+.header-login-btn {
+  background-color: #ffffff;
+  color: #220b0b;
+}
+
+.header-login-btn:hover {
+  background-color: #e2e8f0;
+}
