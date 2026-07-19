@@ -52,13 +52,13 @@ function ProductDetails() {
 
   const [quantity, setQuantity] = useState(1);
 
-  const handleIncrement = () => {
+  const handleIncrement = async () => {
     if (quantity < product.stock) {
       setQuantity((val) => val + 1);
     }
   };
 
-  const handleDecrement = () => {
+  const handleDecrement = async () => {
     if (quantity > 1) {
       setQuantity((val) => val - 1);
     }

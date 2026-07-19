@@ -46,6 +46,10 @@ function Header({ cartCount }) {
               <span className="profile-text header-text">Profile</span>
             </Link>
 
+            <Link to="/orders" className="header-link">
+              <span className="orders-text header-text">Orders</span>
+            </Link>
+
             <Link to="/cart" className="header-link">
               <span className="cart-text header-text">
                 Cart{" "}

@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const generateToken = require("../utils/generateToken");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Creates a new User(Customer, Admin) ans return status code 201 with the user included, or 400 if the user email exists
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, phone, role } = req.body;
 
@@ -34,6 +35,7 @@ const register = asyncHandler(async (req, res) => {
   });
 });
 
+// Returns status code 200 with token included if the user credentials is correct, or 400 if the user credentials is invalid
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
