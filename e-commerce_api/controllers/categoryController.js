@@ -2,6 +2,7 @@ const Category = require("../models/category");
 const Product = require("../models/product");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Create new category and return status code 200
 const createCategory = asyncHandler(async (req, res) => {
   const { name, description } = req.body;
 
@@ -16,6 +17,7 @@ const createCategory = asyncHandler(async (req, res) => {
   });
 });
 
+// Return all categories with status code 200 or 404 if not found or deleted
 const getCategories = asyncHandler(async (req, res) => {
   let name, query, categories;
 
@@ -38,6 +40,7 @@ const getCategories = asyncHandler(async (req, res) => {
   }
 });
 
+// Return one category by ID with status code 200 or 404 if not found or deleted
 const getCategoryById = asyncHandler(async (req, res) => {
   const query = { _id: req.params.id, deletedAt: null };
   const category = await Category.findOne(query);
@@ -53,6 +56,7 @@ const getCategoryById = asyncHandler(async (req, res) => {
   });
 });
 
+// Edit existing category and return status code 204 or 404 if not found or deleted
 const updateCategory = asyncHandler(async (req, res) => {
   const { name, description } = req.body;
 
@@ -76,6 +80,7 @@ const updateCategory = asyncHandler(async (req, res) => {
   }
 });
 
+// Remove existing empty category and return status code 204 or 400 if category linked to products or 404 if not found or deleted
 const deleteCategory = asyncHandler(async (req, res) => {
   const productQuery = { category: req.params.id };
   const productExists = await Product.exists(productQuery).populate("category");

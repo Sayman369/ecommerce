@@ -1,6 +1,7 @@
 const Customer = require("../models/customer");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Return user profile data with status code 200 or 404 if not found or deleted
 const getProfile = asyncHandler(async (req, res, next) => {
   const query = { _id: req.user.id, deletedAt: null };
   const customer = await Customer.findOne(query).select("-password");
@@ -16,6 +17,7 @@ const getProfile = asyncHandler(async (req, res, next) => {
   }
 });
 
+// Edit user profile data and return status code 204 or 400 if the new email is exists or 404 if not found or deleted
 const updateProfile = asyncHandler(async (req, res, next) => {
   const { name, email, phone } = req.body;
 

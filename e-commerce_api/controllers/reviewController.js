@@ -2,6 +2,7 @@ const Review = require("../models/review");
 const Product = require("../models/product");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Add single customer's review on product and return status code 201 with review included or 400 if customer add review before
 const createReview = asyncHandler(async (req, res) => {
   const { rating, comment } = req.body;
 
@@ -26,6 +27,7 @@ const createReview = asyncHandler(async (req, res) => {
   }
 });
 
+// Return all reviews for product and average rating with status code 200 or 404 if not found or deleted
 const getReviews = asyncHandler(async (req, res) => {
   const query = { product: req.params.id };
   const reviews = await Review.find(query).populate("customer");
@@ -45,6 +47,7 @@ const getReviews = asyncHandler(async (req, res) => {
   });
 });
 
+// Remove customer's review for single product and return status code 204 or 404 if not found or deleted
 const deleteReview = asyncHandler(async (req, res) => {
   const query = {
     _id: req.params.reviewId,

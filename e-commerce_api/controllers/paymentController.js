@@ -3,6 +3,7 @@ const Order = require("../models/order");
 const Cart = require("../models/cart");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Create payment and clear cart and return status code 201 with payment details or 400 if order already paid before or 404 if order or payment not found or deleted
 const createPayment = asyncHandler(async (req, res) => {
   //Transaction?????
   const { method } = req.body;
@@ -14,7 +15,7 @@ const createPayment = asyncHandler(async (req, res) => {
   };
   const order = await Order.findOne(orderQuery);
   if (!order) {
-    return res.status(400).json("Not found or deleted");
+    return res.status(404).json("Not found or deleted");
   }
 
   const paymentQuery = { order: order._id, deletedAt: null };
@@ -45,6 +46,7 @@ const createPayment = asyncHandler(async (req, res) => {
   });
 });
 
+// Return payment details with status code 200 or 404 if order or payment not found or deleted
 const getPaymentById = asyncHandler(async (req, res) => {
   const orderQuery = {
     _id: req.params.orderId,

@@ -2,6 +2,7 @@ const Cart = require("../models/cart");
 const Product = require("../models/product");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Add item to cart and return status code 201 with cart included or 404 if product not found or deleted or 400 if product stock is less than needed quantity
 const createCartItem = asyncHandler(async (req, res) => {
   const { items } = req.body;
 
@@ -60,6 +61,7 @@ const createCartItem = asyncHandler(async (req, res) => {
   });
 });
 
+// Returns status code 200 with cart included
 const getCart = asyncHandler(async (req, res) => {
   const query = { customer: req.user.id, deletedAt: null };
   const cartItems = await Cart.find(query).populate("items.product");
@@ -69,6 +71,7 @@ const getCart = asyncHandler(async (req, res) => {
   });
 });
 
+// Edit cart item quantity and return status code 204
 const updateCartItem = asyncHandler(async (req, res) => {
   const { quantity } = req.body;
 
@@ -84,6 +87,7 @@ const updateCartItem = asyncHandler(async (req, res) => {
   res.status(204).json();
 });
 
+// Remove item from cart abd return status code 204
 const deleteCartItem = asyncHandler(async (req, res) => {
   const cartQuery = { customer: req.user.id, deletedAt: null };
   let cartExists = await Cart.findOne(cartQuery);
@@ -104,6 +108,7 @@ const deleteCartItem = asyncHandler(async (req, res) => {
   res.status(204).json();
 });
 
+// Remove cart for user and return status code 204 or 404 if not found or deleted
 const deleteCart = asyncHandler(async (req, res) => {
   const query = { customer: req.user.id, deletedAt: null };
   const updatedValues = { $set: { deletedAt: Date() } };

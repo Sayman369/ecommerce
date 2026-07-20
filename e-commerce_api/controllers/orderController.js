@@ -5,6 +5,7 @@ const Payment = require("../models/payment");
 const Customer = require("../models/customer");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Create order and payment with status pending and return status code 201 with order details included or 400 if cart is empty
 const createOrder = asyncHandler(async (req, res) => {
   //transaction???????
   const { shippingAddress } = req.body;
@@ -64,6 +65,7 @@ const createOrder = asyncHandler(async (req, res) => {
   });
 });
 
+// Returns orders details per with status code 200 or 404 if not found or deleted
 const getOrders = asyncHandler(async (req, res) => {
   let query = { deletedAt: null };
   const user = await Customer.findOne({
@@ -91,6 +93,7 @@ const getOrders = asyncHandler(async (req, res) => {
   });
 });
 
+// Return single order details with status code 200 or 404 if not found or deleted
 const getOrderById = asyncHandler(async (req, res) => {
   const query = { _id: req.params.id, deletedAt: null };
   const order = await Order.find(query).populate("payment");
@@ -106,6 +109,7 @@ const getOrderById = asyncHandler(async (req, res) => {
   }
 });
 
+// Change order status and return status code 204 or 404 if not found or deleted
 const updateOrder = asyncHandler(async (req, res) => {
   const { status } = req.body; //where status come from?
   const query = { _id: req.params.id };
@@ -125,6 +129,7 @@ const updateOrder = asyncHandler(async (req, res) => {
   res.status(204).json();
 });
 
+// Remove order if status is pending or confirmed and return status code 204 or 400 if status otherwise or 404 if not found or deleted
 const deleteOrder = asyncHandler(async (req, res) => {
   const query = { _id: req.params.id, customer: req.user.id };
   const order = await Order.findOne(query);

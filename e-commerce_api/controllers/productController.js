@@ -2,6 +2,7 @@ const Product = require("../models/product");
 const Category = require("../models/category");
 const asyncHandler = require("../utils/asyncHandler");
 
+// Add product and return status code 201 with product included
 const createProduct = asyncHandler(async (req, res, next) => {
   const { name, description, price, stock, category } = req.body;
 
@@ -19,6 +20,7 @@ const createProduct = asyncHandler(async (req, res, next) => {
   });
 });
 
+// Return all prodcuts with status code 200 or 404 if not found or deleted
 const getProducts = asyncHandler(async (req, res, next) => {
   let query = { deletedAt: null };
   let matchedCategory;
@@ -51,31 +53,33 @@ const getProducts = asyncHandler(async (req, res, next) => {
   const products = await Product.find(query).populate("category");
 
   if (products.length == 0) {
-    res.status(404).json({
+    return res.status(404).json({
       message: "Not found or deleted",
     });
-  } else {
-    res.status(200).json({
-      products,
-    });
   }
+
+  res.status(200).json({
+    products,
+  });
 });
 
+// Return single product by ID with status 200 or 404 if not found or deleted
 const getProductById = asyncHandler(async (req, res) => {
   const query = { _id: req.params.id, deletedAt: null };
   const product = await Product.findOne(query).populate("category");
 
   if (!product) {
-    res.status(404).json({
+    return res.status(404).json({
       message: "Not found or deleted",
     });
-  } else {
-    res.status(200).json({
-      product,
-    });
   }
+
+  res.status(200).json({
+    product,
+  });
 });
 
+// Edit product details and return status code 204 or 404 if not found or deleted
 const updateProduct = asyncHandler(async (req, res) => {
   const { name, description, price, stock, category } = req.body;
 
@@ -99,14 +103,15 @@ const updateProduct = asyncHandler(async (req, res) => {
   }).populate("category");
 
   if (!product) {
-    res.status(404).json({
+    return res.status(404).json({
       message: "Not found or deleted",
     });
-  } else {
-    res.status(204).json();
   }
+
+  res.status(204).json();
 });
 
+// Remove product and return status code 204 or 404 if not found or deleted
 const deleteProduct = asyncHandler(async (req, res) => {
   const query = { _id: req.params.id, deletedAt: null };
   const updatedValues = { $set: { deletedAt: Date() } };
@@ -114,12 +119,12 @@ const deleteProduct = asyncHandler(async (req, res) => {
   let product = await Product.findOneAndUpdate(query, updatedValues);
 
   if (!product) {
-    res.status(404).json({
+    return Fres.status(404).json({
       message: "Not found or deleted",
     });
-  } else {
-    res.status(204).json();
   }
+
+  res.status(204).json();
 });
 
 module.exports = {
