@@ -1,9 +1,13 @@
 .checkout-container {
+  width: 90vw;
   max-width: 1200px;
+  display: flex;
+  flex-direction: column;
   margin: 40px auto;
   padding: 0 20px;
   font-family: inherit;
   color: #1a1a1a;
+  box-sizing: border-box;
 }
 
 .checkout-header {
@@ -30,16 +34,23 @@
 }
 
 .checkout-grid {
-  display: grid;
-  grid-template-columns: 1fr 400px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
   gap: 40px;
   align-items: start;
 }
 
 .checkout-form {
+  flex: 1 1 450px;
   display: flex;
   flex-direction: column;
   gap: 32px;
+}
+
+.form-section {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-section h2 {
@@ -49,20 +60,27 @@
   margin-bottom: 20px;
 }
 
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 16px;
-  flex: 1;
-}
-
-.summary-item-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
-  align-items: start;
-  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group label {
@@ -72,12 +90,14 @@
 }
 
 .form-group input {
+  width: 100%;
   height: 44px;
   padding: 0 14px;
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 15px;
   transition: border-color 0.15s;
+  box-sizing: border-box;
 }
 
 .form-group input:focus {
@@ -123,11 +143,17 @@
   margin-top: 2px;
 }
 
+.checkout-summary-column {
+  flex: 1 1 350px;
+}
+
 .checkout-summary-card {
+  width: 100%;
   background-color: #fff;
   border: 1px solid #e2e2e2;
   border-radius: 8px;
   padding: 24px;
+  box-sizing: border-box;
 }
 
 .checkout-summary-card h2 {
@@ -170,6 +196,31 @@
   text-align: right;
 }
 
+.summary-divider {
+  border: 0;
+  border-top: 1px solid #e2e2e2;
+  margin: 16px 0;
+}
+
+.summary-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #555;
+}
+
+.summary-row.total-row {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
 .place-order-btn {
   width: 100%;
   height: 52px;
@@ -187,6 +238,7 @@
   background-color: #d6b600;
 }
 
+.empty-checkout,
 .success-state {
   text-align: center;
   padding: 80px 20px;

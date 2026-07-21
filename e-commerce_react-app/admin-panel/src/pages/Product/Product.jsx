@@ -305,7 +305,7 @@ function Product() {
                     </select>
                   </div>
                   <div className="form-group">
-                    <label>Stock Qty</label>
+                    <label>Stock Quantity</label>
                     <input
                       type="text"
                       name="stock"

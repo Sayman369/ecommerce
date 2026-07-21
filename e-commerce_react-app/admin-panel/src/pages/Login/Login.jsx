@@ -20,7 +20,7 @@ function Login() {
       const user = await login(email, password);
 
       if (user.role === "admin") {
-        navigate("/dashboard", { replace: true });
+        navigate("/", { replace: true });
       } else {
         navigate(from, { replace: true });
       }

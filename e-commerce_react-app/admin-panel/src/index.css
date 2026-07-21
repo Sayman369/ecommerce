@@ -5,4 +5,9 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
 }

@@ -81,8 +81,9 @@ function Cart() {
     <>
       <title>Cart</title>
       <div className="cart-container">
-        <h1>Shopping Cart</h1>
-
+        <div className="cart-header">
+          <h1>Shopping Cart</h1>
+        </div>
         <div className="cart-grid">
           <div className="cart-items">
             {cart.items.map((item) => (
